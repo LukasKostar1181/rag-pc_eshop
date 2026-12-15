@@ -1,0 +1,8 @@
+# vytvorí setup.ps1 / ingest.py – nepatrí do repozitára
+.venv/
+db/
+
+# dočasné súbory
+__pycache__/
+*.pyc
+.pytest_cache/

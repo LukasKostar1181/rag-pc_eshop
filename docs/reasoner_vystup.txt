@@ -1,0 +1,27 @@
+Java: Microsoft OpenJDK 21
+✅ HermiT: ontológia je konzistentná.
+Nesplniteľné triedy: žiadne
+
+Odvodené zaradenia (HermiT):
+  AMD_Radeon_RX_7800_XT: + ['Stredna_trieda']
+  AMD_Ryzen_7_7800X3D: + ['Stredna_trieda']
+  Alienware_Aurora_R16: + ['Premiova_trieda']
+  Apple_MacBook_Pro_16: + ['Premiova_trieda']
+  Dell_PowerEdge_T160: + ['Novinka', 'Vyssia_trieda']
+  Dell_XPS_14: + ['Novinka', 'Vyssia_trieda']
+  Intel_Core_i5_14400F: + ['Nizka_trieda', 'Novinka']
+  Kingston_Fury_Beast_32GB: + ['Nizka_trieda']
+  LG_UltraGear_27GR95QE: + ['Stredna_trieda']
+  Logitech_MX_Keys_S: + ['Nizka_trieda']
+  Logitech_MX_Master_3S: + ['Nizka_trieda']
+  NVIDIA_RTX_4090: + ['Vyssia_trieda']
+  Samsung_990_Pro_2TB: + ['Nizka_trieda']
+  WD_Red_Plus_4TB: + ['Nizka_trieda']
+
+Kompatibilita (symetrická vlastnosť, po odvodení):
+  AMD_Ryzen_7_7800X3D ↔ ['Kingston_Fury_Beast_32GB']
+  Intel_Core_i5_14400F ↔ ['Kingston_Fury_Beast_32GB']
+  Kingston_Fury_Beast_32GB ↔ ['AMD_Ryzen_7_7800X3D', 'Intel_Core_i5_14400F']
+
+Zhoda Python odvodzovania s HermiT: ÁNO
+Odvodená ontológia uložená: ontology\pocitacovy-eshop-v2-inferred.owl

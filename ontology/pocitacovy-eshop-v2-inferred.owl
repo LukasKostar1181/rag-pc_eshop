@@ -1,0 +1,640 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop"
+         xmlns="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop"/>
+
+<owl:ObjectProperty rdf:about="#MaVyrobcu">
+  <owl:inverseOf rdf:resource="#JeVyrobcomProduktu"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Typ_produktu"/>
+  <rdfs:range rdf:resource="#Vyrobca"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#JeVyrobcomProduktu">
+  <rdfs:domain rdf:resource="#Vyrobca"/>
+  <rdfs:range rdf:resource="#Typ_produktu"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#ObsahujeKomponent">
+  <rdfs:domain rdf:resource="#Pocitac"/>
+  <rdfs:range rdf:resource="#Komponent"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#JeKompatibilnySo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#Komponent"/>
+  <rdfs:range rdf:resource="#Komponent"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#Cena">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Typ_produktu"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#RokVydania">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Typ_produktu"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#KrajinaVyrobcu">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Vyrobca"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Typ_produktu">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#MaVyrobcu"/>
+      <owl:someValuesFrom rdf:resource="#Vyrobca"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Vyrobca">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#JeVyrobcomProduktu"/>
+      <owl:someValuesFrom rdf:resource="#Typ_produktu"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Pocitac">
+  <rdfs:subClassOf rdf:resource="#Typ_produktu"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ObsahujeKomponent"/>
+      <owl:someValuesFrom rdf:resource="#Procesor"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Komponent">
+  <rdfs:subClassOf rdf:resource="#Typ_produktu"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Cenova_kategoria"/>
+
+<owl:Class rdf:about="#Dostupne_produkty">
+  <rdfs:subClassOf rdf:resource="#Cenova_kategoria"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Drahe_produkty">
+  <rdfs:subClassOf rdf:resource="#Cenova_kategoria"/>
+  <owl:disjointWith rdf:resource="#Dostupne_produkty"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Graficka_karta">
+  <rdfs:subClassOf rdf:resource="#Komponent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HDD">
+  <rdfs:subClassOf rdf:resource="#Ulozisko"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Ulozisko">
+  <rdfs:subClassOf rdf:resource="#Komponent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Klavesnica">
+  <rdfs:subClassOf rdf:resource="#Periferia"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Periferia">
+  <rdfs:subClassOf rdf:resource="#Typ_produktu"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Monitor">
+  <rdfs:subClassOf rdf:resource="#Periferia"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Mys">
+  <rdfs:subClassOf rdf:resource="#Periferia"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Nizka_trieda">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Typ_produktu"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#Cena"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#Cena"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</xsd:maxExclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Dostupne_produkty"/>
+  <rdfs:subClassOf rdf:resource="#Typ_produktu"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Notebook">
+  <rdfs:subClassOf rdf:resource="#Pocitac"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Novinka">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Typ_produktu"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#RokVydania"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Typ_produktu"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Operacna_pamat">
+  <rdfs:subClassOf rdf:resource="#Komponent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Procesor">
+  <rdfs:subClassOf rdf:resource="#Komponent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Premiova_trieda">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Typ_produktu"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#Cena"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Drahe_produkty"/>
+  <rdfs:subClassOf rdf:resource="#Typ_produktu"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SSD">
+  <rdfs:subClassOf rdf:resource="#Ulozisko"/>
+  <owl:disjointWith rdf:resource="#HDD"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Server">
+  <rdfs:subClassOf rdf:resource="#Pocitac"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Stolny_pocitac">
+  <rdfs:subClassOf rdf:resource="#Pocitac"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Stredna_trieda">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Typ_produktu"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#Cena"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#Cena"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</xsd:maxExclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Dostupne_produkty"/>
+  <rdfs:subClassOf rdf:resource="#Typ_produktu"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Vyssia_trieda">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Typ_produktu"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#Cena"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#Cena"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</xsd:maxExclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Drahe_produkty"/>
+  <rdfs:subClassOf rdf:resource="#Typ_produktu"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#AMD">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#AMD_Ryzen_7_7800X3D"/>
+  <JeVyrobcomProduktu rdf:resource="#AMD_Radeon_RX_7800_XT"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AMD_Ryzen_7_7800X3D">
+  <rdf:type rdf:resource="#Procesor"/>
+  <MaVyrobcu rdf:resource="#AMD"/>
+  <JeKompatibilnySo rdf:resource="#Kingston_Fury_Beast_32GB"/>
+  <rdf:type rdf:resource="#Stredna_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">389</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AMD_Radeon_RX_7800_XT">
+  <rdf:type rdf:resource="#Graficka_karta"/>
+  <MaVyrobcu rdf:resource="#AMD"/>
+  <rdf:type rdf:resource="#Stredna_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">499</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Intel">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#Intel_Core_i5_14400F"/>
+  <JeVyrobcomProduktu rdf:resource="#Intel_Core_Ultra_7_155H"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Intel_Core_i5_14400F">
+  <rdf:type rdf:resource="#Procesor"/>
+  <MaVyrobcu rdf:resource="#Intel"/>
+  <JeKompatibilnySo rdf:resource="#Kingston_Fury_Beast_32GB"/>
+  <rdf:type rdf:resource="#Nizka_trieda"/>
+  <rdf:type rdf:resource="#Novinka"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">199</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Intel_Core_Ultra_7_155H">
+  <rdf:type rdf:resource="#Procesor"/>
+  <MaVyrobcu rdf:resource="#Intel"/>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NVIDIA">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#NVIDIA_RTX_4090"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NVIDIA_RTX_4090">
+  <rdf:type rdf:resource="#Graficka_karta"/>
+  <MaVyrobcu rdf:resource="#NVIDIA"/>
+  <rdf:type rdf:resource="#Vyssia_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1899</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Samsung">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#Samsung_990_Pro_2TB"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Juzna Korea</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Samsung_990_Pro_2TB">
+  <rdf:type rdf:resource="#SSD"/>
+  <MaVyrobcu rdf:resource="#Samsung"/>
+  <rdf:type rdf:resource="#Nizka_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">179</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kingston">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#Kingston_Fury_Beast_32GB"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kingston_Fury_Beast_32GB">
+  <rdf:type rdf:resource="#Operacna_pamat"/>
+  <MaVyrobcu rdf:resource="#Kingston"/>
+  <rdf:type rdf:resource="#Nizka_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">119</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dell">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#Dell_XPS_14"/>
+  <JeVyrobcomProduktu rdf:resource="#Alienware_Aurora_R16"/>
+  <JeVyrobcomProduktu rdf:resource="#Dell_PowerEdge_T160"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dell_XPS_14">
+  <rdf:type rdf:resource="#Notebook"/>
+  <MaVyrobcu rdf:resource="#Dell"/>
+  <ObsahujeKomponent rdf:resource="#Intel_Core_Ultra_7_155H"/>
+  <rdf:type rdf:resource="#Vyssia_trieda"/>
+  <rdf:type rdf:resource="#Novinka"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1599</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Alienware_Aurora_R16">
+  <rdf:type rdf:resource="#Stolny_pocitac"/>
+  <MaVyrobcu rdf:resource="#Dell"/>
+  <ObsahujeKomponent rdf:resource="#Intel_Core_i5_14400F"/>
+  <ObsahujeKomponent rdf:resource="#NVIDIA_RTX_4090"/>
+  <ObsahujeKomponent rdf:resource="#Kingston_Fury_Beast_32GB"/>
+  <ObsahujeKomponent rdf:resource="#Samsung_990_Pro_2TB"/>
+  <rdf:type rdf:resource="#Premiova_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2499</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dell_PowerEdge_T160">
+  <rdf:type rdf:resource="#Server"/>
+  <MaVyrobcu rdf:resource="#Dell"/>
+  <ObsahujeKomponent rdf:resource="#Intel_Core_i5_14400F"/>
+  <ObsahujeKomponent rdf:resource="#WD_Red_Plus_4TB"/>
+  <rdf:type rdf:resource="#Vyssia_trieda"/>
+  <rdf:type rdf:resource="#Novinka"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1290</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Apple">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#Apple_M3_Max"/>
+  <JeVyrobcomProduktu rdf:resource="#Apple_MacBook_Pro_16"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Apple_M3_Max">
+  <rdf:type rdf:resource="#Procesor"/>
+  <MaVyrobcu rdf:resource="#Apple"/>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Apple_MacBook_Pro_16">
+  <rdf:type rdf:resource="#Notebook"/>
+  <MaVyrobcu rdf:resource="#Apple"/>
+  <ObsahujeKomponent rdf:resource="#Apple_M3_Max"/>
+  <rdf:type rdf:resource="#Premiova_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2899</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LG">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#LG_UltraGear_27GR95QE"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Juzna Korea</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LG_UltraGear_27GR95QE">
+  <rdf:type rdf:resource="#Monitor"/>
+  <MaVyrobcu rdf:resource="#LG"/>
+  <rdf:type rdf:resource="#Stredna_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">799</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Logitech">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#Logitech_MX_Master_3S"/>
+  <JeVyrobcomProduktu rdf:resource="#Logitech_MX_Keys_S"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Svajciarsko</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Logitech_MX_Master_3S">
+  <rdf:type rdf:resource="#Mys"/>
+  <MaVyrobcu rdf:resource="#Logitech"/>
+  <rdf:type rdf:resource="#Nizka_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">109</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Logitech_MX_Keys_S">
+  <rdf:type rdf:resource="#Klavesnica"/>
+  <MaVyrobcu rdf:resource="#Logitech"/>
+  <rdf:type rdf:resource="#Nizka_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">119</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Western_Digital">
+  <rdf:type rdf:resource="#Vyrobca"/>
+  <JeVyrobcomProduktu rdf:resource="#WD_Red_Plus_4TB"/>
+  <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WD_Red_Plus_4TB">
+  <rdf:type rdf:resource="#HDD"/>
+  <MaVyrobcu rdf:resource="#Western_Digital"/>
+  <rdf:type rdf:resource="#Nizka_trieda"/>
+  <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">109</Cena>
+  <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</RokVydania>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#AMD"/>
+    <rdf:Description rdf:about="#Intel"/>
+    <rdf:Description rdf:about="#NVIDIA"/>
+    <rdf:Description rdf:about="#Samsung"/>
+    <rdf:Description rdf:about="#Kingston"/>
+    <rdf:Description rdf:about="#Dell"/>
+    <rdf:Description rdf:about="#Apple"/>
+    <rdf:Description rdf:about="#LG"/>
+    <rdf:Description rdf:about="#Logitech"/>
+    <rdf:Description rdf:about="#Western_Digital"/>
+    <rdf:Description rdf:about="#AMD_Ryzen_7_7800X3D"/>
+    <rdf:Description rdf:about="#Intel_Core_i5_14400F"/>
+    <rdf:Description rdf:about="#Intel_Core_Ultra_7_155H"/>
+    <rdf:Description rdf:about="#Apple_M3_Max"/>
+    <rdf:Description rdf:about="#NVIDIA_RTX_4090"/>
+    <rdf:Description rdf:about="#AMD_Radeon_RX_7800_XT"/>
+    <rdf:Description rdf:about="#Kingston_Fury_Beast_32GB"/>
+    <rdf:Description rdf:about="#Samsung_990_Pro_2TB"/>
+    <rdf:Description rdf:about="#WD_Red_Plus_4TB"/>
+    <rdf:Description rdf:about="#Dell_XPS_14"/>
+    <rdf:Description rdf:about="#Apple_MacBook_Pro_16"/>
+    <rdf:Description rdf:about="#Alienware_Aurora_R16"/>
+    <rdf:Description rdf:about="#Dell_PowerEdge_T160"/>
+    <rdf:Description rdf:about="#LG_UltraGear_27GR95QE"/>
+    <rdf:Description rdf:about="#Logitech_MX_Master_3S"/>
+    <rdf:Description rdf:about="#Logitech_MX_Keys_S"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Vyssia_trieda"/>
+    <rdf:Description rdf:about="#Premiova_trieda"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Nizka_trieda"/>
+    <rdf:Description rdf:about="#Stredna_trieda"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Monitor"/>
+    <rdf:Description rdf:about="#Klavesnica"/>
+    <rdf:Description rdf:about="#Mys"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Procesor"/>
+    <rdf:Description rdf:about="#Graficka_karta"/>
+    <rdf:Description rdf:about="#Operacna_pamat"/>
+    <rdf:Description rdf:about="#Ulozisko"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Stolny_pocitac"/>
+    <rdf:Description rdf:about="#Notebook"/>
+    <rdf:Description rdf:about="#Server"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Pocitac"/>
+    <rdf:Description rdf:about="#Komponent"/>
+    <rdf:Description rdf:about="#Periferia"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Typ_produktu"/>
+    <rdf:Description rdf:about="#Vyrobca"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

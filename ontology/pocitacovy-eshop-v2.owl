@@ -1,0 +1,800 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#"
+     xml:base="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop"/>
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#MaVyrobcu -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#MaVyrobcu">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#JeVyrobcomProduktu"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#JeVyrobcomProduktu -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#JeVyrobcomProduktu">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#ObsahujeKomponent -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#ObsahujeKomponent">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Pocitac"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent"/>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#JeKompatibilnySo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#JeKompatibilnySo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent"/>
+    </owl:ObjectProperty>
+    
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#RokVydania -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#RokVydania">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#KrajinaVyrobcu -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#KrajinaVyrobcu">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cenova_kategoria -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cenova_kategoria"/>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dostupne_produkty -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dostupne_produkty">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cenova_kategoria"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Drahe_produkty -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Drahe_produkty">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cenova_kategoria"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dostupne_produkty"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Graficka_karta -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Graficka_karta">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#HDD -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#HDD">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Ulozisko"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Klavesnica -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Klavesnica">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Periferia"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Monitor -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Monitor">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Periferia"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Mys -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Mys">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Periferia"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Nizka_trieda -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Nizka_trieda">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dostupne_produkty"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Notebook -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Notebook">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Pocitac"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Novinka -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Novinka">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#RokVydania"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Operacna_pamat -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Operacna_pamat">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Periferia -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Periferia">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Pocitac -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Pocitac">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#ObsahujeKomponent"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Procesor"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Premiova_trieda -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Premiova_trieda">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Drahe_produkty"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Procesor -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Procesor">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#SSD -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#SSD">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Ulozisko"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#HDD"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Server -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Server">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Pocitac"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Stolny_pocitac -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Stolny_pocitac">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Pocitac"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Stredna_trieda -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Stredna_trieda">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dostupne_produkty"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#MaVyrobcu"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Ulozisko -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Ulozisko">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent"/>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#JeVyrobcomProduktu"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyssia_trieda -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyssia_trieda">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Cena"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Drahe_produkty"/>
+    </owl:Class>
+    
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD_Ryzen_7_7800X3D"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD_Radeon_RX_7800_XT"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_i5_14400F"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_Ultra_7_155H"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA_RTX_4090"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung_990_Pro_2TB"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Juzna Korea</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston_Fury_Beast_32GB"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell_XPS_14"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Alienware_Aurora_R16"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell_PowerEdge_T160"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_M3_Max"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_MacBook_Pro_16"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#LG -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#LG">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#LG_UltraGear_27GR95QE"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Juzna Korea</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech_MX_Master_3S"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech_MX_Keys_S"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Svajciarsko</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Western_Digital -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Western_Digital">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        <JeVyrobcomProduktu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#WD_Red_Plus_4TB"/>
+        <KrajinaVyrobcu rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USA</KrajinaVyrobcu>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD_Ryzen_7_7800X3D -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD_Ryzen_7_7800X3D">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Procesor"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD"/>
+        <JeKompatibilnySo rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston_Fury_Beast_32GB"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">389</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_i5_14400F -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_i5_14400F">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Procesor"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel"/>
+        <JeKompatibilnySo rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston_Fury_Beast_32GB"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">199</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_Ultra_7_155H -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_Ultra_7_155H">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Procesor"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel"/>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_M3_Max -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_M3_Max">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Procesor"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple"/>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA_RTX_4090 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA_RTX_4090">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Graficka_karta"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1899</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD_Radeon_RX_7800_XT -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD_Radeon_RX_7800_XT">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Graficka_karta"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">499</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston_Fury_Beast_32GB -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston_Fury_Beast_32GB">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Operacna_pamat"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">119</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung_990_Pro_2TB -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung_990_Pro_2TB">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#SSD"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">179</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#WD_Red_Plus_4TB -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#WD_Red_Plus_4TB">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#HDD"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Western_Digital"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">109</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell_XPS_14 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell_XPS_14">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Notebook"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell"/>
+        <ObsahujeKomponent rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_Ultra_7_155H"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1599</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_MacBook_Pro_16 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_MacBook_Pro_16">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Notebook"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple"/>
+        <ObsahujeKomponent rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_M3_Max"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2899</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Alienware_Aurora_R16 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Alienware_Aurora_R16">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Stolny_pocitac"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell"/>
+        <ObsahujeKomponent rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_i5_14400F"/>
+        <ObsahujeKomponent rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA_RTX_4090"/>
+        <ObsahujeKomponent rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston_Fury_Beast_32GB"/>
+        <ObsahujeKomponent rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung_990_Pro_2TB"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2499</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell_PowerEdge_T160 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell_PowerEdge_T160">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Server"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell"/>
+        <ObsahujeKomponent rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_i5_14400F"/>
+        <ObsahujeKomponent rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#WD_Red_Plus_4TB"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1290</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#LG_UltraGear_27GR95QE -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#LG_UltraGear_27GR95QE">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Monitor"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#LG"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">799</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech_MX_Master_3S -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech_MX_Master_3S">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Mys"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">109</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech_MX_Keys_S -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech_MX_Keys_S">
+        <rdf:type rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Klavesnica"/>
+        <MaVyrobcu rdf:resource="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech"/>
+        <Cena rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">119</Cena>
+        <RokVydania rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</RokVydania>
+    </owl:NamedIndividual>
+    
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Typ_produktu"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyrobca"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Pocitac"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Komponent"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Periferia"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Stolny_pocitac"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Notebook"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Server"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Procesor"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Graficka_karta"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Operacna_pamat"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Ulozisko"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Monitor"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Klavesnica"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Mys"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Nizka_trieda"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Stredna_trieda"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Vyssia_trieda"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Premiova_trieda"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#LG"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Western_Digital"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD_Ryzen_7_7800X3D"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_i5_14400F"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Intel_Core_Ultra_7_155H"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_M3_Max"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#NVIDIA_RTX_4090"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#AMD_Radeon_RX_7800_XT"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Kingston_Fury_Beast_32GB"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Samsung_990_Pro_2TB"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#WD_Red_Plus_4TB"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell_XPS_14"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Apple_MacBook_Pro_16"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Alienware_Aurora_R16"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Dell_PowerEdge_T160"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#LG_UltraGear_27GR95QE"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech_MX_Master_3S"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/lukas/ontologies/2026/9/pocitacovy-eshop#Logitech_MX_Keys_S"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->

@@ -1,0 +1,7 @@
+[server]
+# bez úvodnej otázky na e-mail; prehliadač otvorí run.ps1
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false

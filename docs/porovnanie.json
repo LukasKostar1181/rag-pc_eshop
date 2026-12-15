@@ -1,0 +1,82 @@
+[
+  {
+    "q": "Koľko stojí grafická karta RTX 4090 a koľko má CUDA jadier?",
+    "what": "cena (ontológia) + parameter (PDF)",
+    "plain": 0.5,
+    "onto": 1.0,
+    "src_plain": true,
+    "src_onto": true
+  },
+  {
+    "q": "Aké úložiská máte v ponuke a koľko stoja?",
+    "what": "trieda → podtriedy a jedince (expanzia)",
+    "plain": 0.25,
+    "onto": 1.0,
+    "src_plain": null,
+    "src_onto": null
+  },
+  {
+    "q": "Aké komponenty obsahuje zostava Alienware Aurora R16?",
+    "what": "vzťah ObsahujeKomponent",
+    "plain": 0.0,
+    "onto": 1.0,
+    "src_plain": null,
+    "src_onto": null
+  },
+  {
+    "q": "Ktoré produkty sú novinky?",
+    "what": "odvodená trieda Novinka (reasoning)",
+    "plain": 0.0,
+    "onto": 1.0,
+    "src_plain": null,
+    "src_onto": null
+  },
+  {
+    "q": "Do akej cenovej kategórie patrí monitor LG UltraGear 27GR95QE a akú má obnovovaciu frekvenciu?",
+    "what": "odvodená cenová trieda + PDF",
+    "plain": 0.5,
+    "onto": 1.0,
+    "src_plain": true,
+    "src_onto": true
+  },
+  {
+    "q": "Akú sekvenčnú rýchlosť čítania má Samsung 990 Pro?",
+    "what": "čisto technická otázka z PDF",
+    "plain": 1.0,
+    "onto": 1.0,
+    "src_plain": true,
+    "src_onto": true
+  },
+  {
+    "q": "Aká je záruka na disk WD Red Plus?",
+    "what": "PDF (záruka)",
+    "plain": 1.0,
+    "onto": 1.0,
+    "src_plain": true,
+    "src_onto": true
+  },
+  {
+    "q": "S ktorým procesorom je kompatibilná pamäť Kingston Fury Beast?",
+    "what": "symetrická vlastnosť JeKompatibilnySo",
+    "plain": 0.0,
+    "onto": 1.0,
+    "src_plain": null,
+    "src_onto": null
+  },
+  {
+    "q": "Aký typ pamäte a akú maximálnu kapacitu RAM podporuje server Dell PowerEdge T160?",
+    "what": "PDF (server)",
+    "plain": 1.0,
+    "onto": 1.0,
+    "src_plain": true,
+    "src_onto": true
+  },
+  {
+    "q": "Ktoré produkty od výrobcu Logitech predávate a koľko stoja?",
+    "what": "inverzná vlastnosť JeVyrobcomProduktu",
+    "plain": 0.5,
+    "onto": 1.0,
+    "src_plain": null,
+    "src_onto": null
+  }
+]
