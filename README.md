@@ -1,20 +1,8 @@
-# RAG nad ontológiou počítačového e-shopu
+# RAG zadanie – PC e-shop
 
-Lokálny chatbot (RAG – *Retrieval-Augmented Generation*). Odpovedá na otázky o produktoch e-shopu z dvoch zdrojov:
+Chatbot nad PDF dokumentmi výrobcov prepojený s ontológiou počítačového e-shopu.
 
-- **10 PDF dokumentov výrobcov** (datasheety, manuály): technické parametre,
-- **OWL ontológie e-shopu** (`ontology/pocitacovy-eshop-v2.owl`): presné štruktúrované údaje (ceny, výrobcovia, zloženie zostáv, kompatibilita) a z nich **odvodené** cenové kategórie a novinky.
-
-Všetko beží lokálne: LLM `qwen2.5:7b` a embeddingy `bge-m3` cez **Ollama**, vektorová DB **ChromaDB**, rozhranie **Streamlit**.
-
-| Režim | Priemerné pokrytie faktov (10 testovacích otázok) |
-|---|---|
-| Čistý RAG | 42–50 % |
-| **RAG + ontológia** | **100 %** |
-
-Rozsah z 5 opakovaných behov. Otázky však slúžili aj pri ladení systému, takže 100 % platí pre túto sadu a na nových otázkach môže byť výsledok nižší. Odpovede z posledného behu: [docs/porovnanie.md](docs/porovnanie.md). 
-
-**Dokumentácia: [docs/dokumentacia.pdf](docs/dokumentacia.pdf)** (rovnaký obsah ako [docs/technicka_sprava.md](docs/technicka_sprava.md)).
+Dokumentácia: [docs/dokumentacia.pdf](docs/dokumentacia.pdf)
 
 ## Kde projekt bežal
 
@@ -43,17 +31,9 @@ NVIDIA GeForce RTX 4070 SUPER, 12282 MiB, 8146 MiB
 
 ## Ukážka aplikácie
 
-Snímky sú z aplikácie spustenej lokálne na tomto počítači.
-
-Porovnanie oboch režimov na tej istej otázke. Čistý RAG cenu nepozná, s ontológiou ju systém doplní:
-
 ![Porovnanie čistého RAG a RAG + ontológia](docs/img/porovnanie.png)
 
-Odpoveď s rozbalenými faktami z ontológie. Trieda „novinka“ je odvodená z roku vydania:
-
 ![Chat s faktami z ontológie](docs/img/chat.png)
-
-Katalóg produktov z ontológie s odvodenými cenovými triedami:
 
 ![Karta Ontológia](docs/img/ontologia.png)
 
@@ -111,8 +91,7 @@ Iný model nastavíte premennou prostredia, napríklad `$env:RAG_LLM_MODEL="llam
 │   └── app.py               # Streamlit UI
 ├── tests/                   # automatické testy (ontológia, ochrana proti zacykleniu)
 ├── docs/
-│   ├── dokumentacia.pdf     # dokumentácia projektu v PDF
-│   ├── technicka_sprava.md  # tá istá dokumentácia v Markdowne
+│   ├── dokumentacia.pdf     # dokumentácia
 │   ├── img/                 # snímky aplikácie
 │   ├── porovnanie.md        # výsledky evaluate.py
 │   ├── reasoner_vystup.txt  # výstup HermiT
